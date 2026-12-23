@@ -6,8 +6,8 @@
 
 先提供一段自己寫過的文字，再貼上要處理的 AI 文字：
 
-```
-/humanizer-zh-tw
+```text
+/humanizer-zh-tw:humanizer-zh-tw
 
 這是我的寫作範本，請比對我的風格：
 ［貼上兩三段你自己寫的文字］
@@ -15,6 +15,8 @@
 接著幫我改這段：
 ［貼上要處理的 AI 文字］
 ```
+
+以上是 Claude Code 外掛的呼叫指令。以 Skills CLI 或手動安裝到 Claude Code 時，第一行改為 `/humanizer-zh-tw`。其他環境省略第一行，並說「幫我去掉 AI 味」。
 
 他會讀取範本的句子長短、用詞與標點習慣，依此改寫。
 

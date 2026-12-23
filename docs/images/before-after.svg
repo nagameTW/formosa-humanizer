@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', Helvetica, Arial, sans-serif" xml:lang="zh-Hant-TW">
+<title>改寫前後對照</title>
+<rect x="1" y="1" width="878" height="378" rx="10" fill="#FFFFFF" stroke="#818B98"/>
+<text x="28" y="38" font-size="16" font-weight="600" fill="#59636E">中國用語換成台灣用語</text>
+<rect x="24" y="52" width="832" height="52" rx="6" fill="#F6F8FA"/>
+<text x="40" y="84" font-size="16" font-weight="600" fill="#59636E">改寫前</text>
+<text x="112" y="85" font-size="22" fill="#1F2328">該<tspan fill="#CF222E" font-weight="600" text-decoration="line-through">軟件</tspan><tspan fill="#CF222E" font-weight="600" text-decoration="line-through">通過</tspan>雲端<tspan fill="#CF222E" font-weight="600" text-decoration="line-through">服務器</tspan>處理<tspan fill="#CF222E" font-weight="600" text-decoration="line-through">視頻數據</tspan>，<tspan fill="#CF222E" font-weight="600" text-decoration="line-through">用戶反饋質量顯著</tspan>提升。</text>
+<rect x="24" y="112" width="832" height="52" rx="6" fill="#DDF4FF"/>
+<text x="40" y="144" font-size="16" font-weight="600" fill="#59636E">改寫後</text>
+<text x="112" y="145" font-size="22" fill="#1F2328">這套<tspan fill="#0969DA" font-weight="600" text-decoration="underline">軟體</tspan><tspan fill="#0969DA" font-weight="600" text-decoration="underline">透過</tspan>雲端<tspan fill="#0969DA" font-weight="600" text-decoration="underline">伺服器</tspan>處理<tspan fill="#0969DA" font-weight="600" text-decoration="underline">影片資料</tspan>，<tspan fill="#0969DA" font-weight="600" text-decoration="underline">使用者回饋品質明顯</tspan>提升。</text>
+<text x="28" y="214" font-size="16" font-weight="600" fill="#59636E">刪掉層層堆疊的保留語氣</text>
+<rect x="24" y="228" width="832" height="52" rx="6" fill="#F6F8FA"/>
+<text x="40" y="260" font-size="16" font-weight="600" fill="#59636E">改寫前</text>
+<text x="112" y="261" font-size="22" fill="#1F2328"><tspan fill="#CF222E" font-weight="600" text-decoration="line-through">或許在某種程度上可以認為，</tspan>該政策可能<tspan fill="#CF222E" font-weight="600" text-decoration="line-through">會對</tspan>結果<tspan fill="#CF222E" font-weight="600" text-decoration="line-through">產生某些影響</tspan>。</text>
+<rect x="24" y="288" width="832" height="52" rx="6" fill="#DDF4FF"/>
+<text x="40" y="320" font-size="16" font-weight="600" fill="#59636E">改寫後</text>
+<text x="112" y="321" font-size="22" fill="#1F2328">該政策可能<tspan fill="#0969DA" font-weight="600" text-decoration="underline">影響</tspan>結果。</text>
+</svg>
