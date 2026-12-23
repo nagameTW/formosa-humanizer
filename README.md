@@ -65,7 +65,7 @@ claude plugin list
 
 ```text
   ❯ humanizer-zh-tw@humanizer-zh-tw
-    Version: 1.7.0
+    Version: 1.7.1
     Scope: user
     Status: ✔ enabled
 ```
@@ -172,7 +172,7 @@ npx skills remove humanizer-zh-tw --global
 
 ## 版本歷史
 
-- **1.7.0**（2026-10-02）：目前版本。各版的變更見 [CHANGELOG.md](CHANGELOG.md)。
+- **1.7.1**（2026-12-23）：目前版本。各版的變更見 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 參與貢獻
 

@@ -3,7 +3,7 @@
 You are installing Formosa Humanizer for your user. It is a skill that rewrites AI-written Chinese in natural Taiwan usage. The plugin and the skill are both named `humanizer-zh-tw`.
 
 - Source: <https://github.com/nagameTW/formosa-humanizer>, MIT license.
-- Version: `v1.7.0`. Do not install from the default branch.
+- Version: `v1.7.1`. Do not install from the default branch.
 - It needs no settings, account or key.
 
 Use route A if your user wants the skill in Claude Code. Use route B for another agent. Do not use both for the same agent.
@@ -57,7 +57,7 @@ If `humanizer-zh-tw` is not in the list, continue. If it is there, tell the user
 Route A:
 
 ```bash
-claude plugin install humanizer-zh-tw --marketplace 'nagameTW/formosa-humanizer#v1.7.0'
+claude plugin install humanizer-zh-tw --marketplace 'nagameTW/formosa-humanizer#v1.7.1'
 ```
 
 Expected: `Successfully installed plugin: humanizer-zh-tw@humanizer-zh-tw (scope: user)`. A second run prints `already installed`.
@@ -65,7 +65,7 @@ Expected: `Successfully installed plugin: humanizer-zh-tw@humanizer-zh-tw (scope
 Route B. Replace `codex` with the name of the agent. Always keep `--agent`. Without it, `--yes` can create folders for many agents that the user does not have.
 
 ```bash
-npx --yes skills@1.12.2 add 'nagameTW/formosa-humanizer#v1.7.0' --global --agent codex --yes
+npx --yes skills@1.12.2 add 'nagameTW/formosa-humanizer#v1.7.1' --global --agent codex --yes
 ```
 
 Expected: `Installed 1 skill`. The command prints third-party security scan results and does not wait for an answer. Show the results to the user. If the user does not accept them, follow "Uninstall".
@@ -82,7 +82,7 @@ Expected output includes:
 
 ```text
   ❯ humanizer-zh-tw@humanizer-zh-tw
-    Version: 1.7.0
+    Version: 1.7.1
     Scope: user
     Status: ✔ enabled
 ```
@@ -96,7 +96,7 @@ grep 'version:' ~/.agents/skills/humanizer-zh-tw/SKILL.md
 Expected output:
 
 ```text
-  version: "1.7.0"
+  version: "1.7.1"
 ```
 
 ## 5. Report

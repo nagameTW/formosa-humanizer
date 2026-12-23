@@ -17,8 +17,8 @@ npx skills add nagameTW/formosa-humanizer --global
 README 的指令安裝目前的 `main`，之後可以用更新指令取得新版。若要固定在某個 [release](https://github.com/nagameTW/formosa-humanizer/releases)，在來源後方加上 tag。固定後不會自動更新：
 
 ```bash
-claude plugin install humanizer-zh-tw --marketplace 'nagameTW/formosa-humanizer#v1.7.0'
-npx skills add 'nagameTW/formosa-humanizer#v1.7.0' --global
+claude plugin install humanizer-zh-tw --marketplace 'nagameTW/formosa-humanizer#v1.7.1'
+npx skills add 'nagameTW/formosa-humanizer#v1.7.1' --global
 ```
 
 第一行用於 Claude Code 外掛，第二行用於 Skills CLI，擇一執行。外掛要換版本時，先執行 `claude plugin marketplace remove humanizer-zh-tw`，再用新的 tag 安裝。
