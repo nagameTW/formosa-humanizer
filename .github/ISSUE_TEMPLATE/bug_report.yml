@@ -1,0 +1,40 @@
+name: 安裝或載入失敗
+description: 裝不起來、agent 找不到技能，或結果與文件不同。改寫的內容有問題時，請改用「改寫出問題」。
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 貼上內容前，請先移除密碼、token、主機名稱與 IP。漏洞請用私下回報的連結。
+  - type: dropdown
+    id: route
+    attributes:
+      label: 安裝方式
+      options:
+        - Claude.ai 或 Claude Desktop（ZIP）
+        - Claude Code 外掛
+        - Skills CLI
+        - 手動安裝（git clone）
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 做了哪些步驟
+      description: 依序列出執行的指令或點選的位置。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 看到什麼
+      description: 貼上完整的錯誤訊息，並寫出原本預期的結果。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 版本與系統
+      placeholder: 技能 1.7.0、Claude Code 2.1.354、Ubuntu 24.04
+    validations:
+      required: true
