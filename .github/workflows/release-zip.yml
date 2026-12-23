@@ -1,38 +1,56 @@
 name: Release ZIP
 
-# 打包成 Claude.ai／Claude Desktop 可上傳的 ZIP，掛到 release 上。
-# 上傳格式要求 ZIP 裡的資料夾名稱等於 SKILL.md 的 name，
-# GitHub 內建的 Download ZIP 是 formosa-humanizer-<ref>/，對不上。
+# 推送版本 tag 後，打包 Claude.ai 與 Claude Desktop 可上傳的 ZIP，並附到草稿 release。
+# 草稿由維護者檢查說明後發佈。發佈後不再更改附檔。
+# PR 只執行打包，不建立 release。
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: 要補上 ZIP 的 release tag，例如 v1.7.0
-        required: true
+  push:
+    tags: ["v*"]
+  pull_request:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  zip:
+  build:
     runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - name: Check that the tag matches the version
+        if: github.event_name == 'push'
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version .claude-plugin/plugin.json)"
       - name: Build skill ZIP
-        run: |
-          mkdir -p dist/humanizer-zh-tw
-          cp -r SKILL.md PATTERNS.md references LICENSE NOTICE dist/humanizer-zh-tw/
-          cd dist
-          zip -r humanizer-zh-tw.zip humanizer-zh-tw
-          unzip -l humanizer-zh-tw.zip
-      - name: Upload to release
+        run: ./scripts/build-zip.sh dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skill-zip
+          path: dist/humanizer-zh-tw.zip
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # 建立草稿 release 並上傳 ZIP。
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: skill-zip
+      - name: Create a draft release with the ZIP
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" dist/humanizer-zh-tw.zip --clobber --repo "$GITHUB_REPOSITORY"
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --draft --verify-tag --title "$TAG" --generate-notes
+          gh release upload "$TAG" humanizer-zh-tw.zip

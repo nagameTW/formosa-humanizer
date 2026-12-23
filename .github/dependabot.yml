@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # 更新 workflow 內釘住的 action SHA。
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # 新版本發佈 7 天後才更新，降低採用惡意版本的機會。
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"

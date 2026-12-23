@@ -26,7 +26,7 @@ body:
     attributes:
       label: 怎麼呼叫的
       description: 用的 agent、模型，以及你下的提示詞。
-      placeholder: "Claude Code、Opus 5.5：/humanizer-zh-tw 之後貼上文字"
+      placeholder: "Claude Code 外掛、Opus 5.5：/humanizer-zh-tw:humanizer-zh-tw 之後貼上文字"
     validations:
       required: true
   - type: textarea

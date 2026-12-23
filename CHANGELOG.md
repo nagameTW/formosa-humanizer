@@ -4,21 +4,35 @@
 
 ## [Unreleased]
 
+### Security
+
+- release 的 ZIP 改在草稿階段附上，檢查後才發佈。原本發佈後才上傳，附檔可能在發佈後改變。打包的 job 只有讀取權限，寫入權限只給上傳的 job
+
 ### Changed
 
-- README 縮短成新使用者決定、安裝與使用所需的內容，其餘搬到 `docs/`：安裝細節（`install.md`）、文風校準（`usage.md`）、完整改寫範例（`example.md`）、與英文原版的差異（`design.md`）。標題改為顯示名稱 Formosa Humanizer，並加上 CI 與授權標章、專案結構與開發兩節
+- README 縮短成新使用者決定、安裝與使用所需的內容，其餘搬到 `docs/`：安裝細節（`install.md`）、文風校準（`usage.md`）、完整改寫範例（`example.md`）、與英文原版的差異（`design.md`）。標題改為顯示名稱 Formosa Humanizer，並加上 CI 與授權標章
 - repo 改名為 `nagameTW/formosa-humanizer`。至少有五個 repo 也叫 humanizer-zh-tw，照名字搜會找到別人的專案。技能名稱維持 `humanizer-zh-tw`，已安裝的人照常使用。舊網址、`git clone` 與 `npx skills add` 都會自動轉到新位置
 - README 標題拿掉「台灣繁體中文去 AI 味 Skill」副標。那是一串關鍵字，不像人會講的話，而且當初加副標是為了跟同名專案區隔，改名後已經不需要
 - README、外掛描述與 Codex 介面的說明少講「繁體中文」，平常講「中文」就好。只在真的有差的地方（台灣用語、中文標點）才點出來
 - README 拿掉開頭的介紹段落，標題底下直接接改寫範例。上游出處、重寫原因、模式數、支援環境在後面的章節都有
 - README 標題下補回一句定位，講明英文原版和簡中版的規則都不是為繁中寫的。拿掉整段介紹後，第一次來的人要捲到「為什麼不直接翻譯英文版」才知道跟其他版本差在哪
 - README「支援環境」補上 Claude.ai 和 Claude Desktop。這兩個已經能上傳技能，原本「網頁版沒有載入技能的機制」的說法不對了
-- README 結尾加「回饋」一節，邀請按星和回報問題
+- README 結尾加「參與貢獻」一節，說明回報問題的方式，並邀請按星
+
+### Fixed
+
+- README 的 Claude.ai 安裝步驟改為目前的選單位置，並改正方案限制。免費方案也能上傳技能
+- 外掛的呼叫指令統一為 `/humanizer-zh-tw:humanizer-zh-tw`。`/humanizer-zh-tw` 只適用於 Skills CLI 與手動安裝
 
 ### Added
 
+- 英文版 `README.en.md`，以及改寫前後的對照圖
+- README 補上確認安裝、更新、移除的步驟、需求版本，以及三個名稱的對照
+- `docs/agent-install.md`，讓 AI agent 代為安裝
+- `SECURITY.md`、`CONTRIBUTING.md`、「安裝或載入失敗」issue 表單與 PR 範本
+- `scripts/check.sh` 執行全部檢查。CI 另外檢查 workflow 檔，Dependabot 每月更新 action
 - README 安裝新增「Claude.ai 或 Claude Desktop」，給不用 CLI 的人照著上傳
-- `.github/workflows/release-zip.yml`：發 release 時打包 `humanizer-zh-tw.zip` 掛上去。Claude 的上傳格式要求資料夾名稱等於技能名稱，GitHub 內建的 Download ZIP 不符合
+- `.github/workflows/release-zip.yml`：打包 `humanizer-zh-tw.zip` 並附到 release。Claude 的上傳格式要求資料夾名稱等於技能名稱，GitHub 內建的 Download ZIP 不符合
 - `.gitattributes`：GitHub 原本因為驗證腳本把 repo 標成 Python，改成以 Markdown 計
 
 ## [1.7.0] - 2026-10-02

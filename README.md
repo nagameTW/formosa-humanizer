@@ -2,13 +2,18 @@
   <h1>Formosa Humanizer</h1>
   <p>
     <a href="https://github.com/nagameTW/formosa-humanizer/actions/workflows/validate.yml"><img src="https://github.com/nagameTW/formosa-humanizer/actions/workflows/validate.yml/badge.svg" alt="CI"></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/github/license/nagameTW/formosa-humanizer?style=flat-square&logo=opensourceinitiative&logoColor=white&color=3DA639" alt="License"></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/github/license/nagameTW/formosa-humanizer?style=flat-square&logo=opensourceinitiative&logoColor=white&color=3DA639" alt="授權：MIT"></a>
   </p>
+  <p>繁體中文 | <a href="README.en.md">English</a></p>
 </div>
 
-把 AI 寫的中文改得像台灣人寫的。英文原版 [blader/humanizer](https://github.com/blader/humanizer) 和簡中版的規則都不是為繁中寫的，本版照台灣用語和中文標點從頭改過。他會找出混進文字裡的中國用語，也不會把「」換成英文引號。與原版的差異見 [docs/design.md](docs/design.md)。
+把 AI 寫的中文改得像台灣人寫的。這是給 AI agent 使用的技能（skill），以台灣用語和中文標點重寫 [blader/humanizer](https://github.com/blader/humanizer)，並會找出混進文字裡的中國用語。支援 Claude.ai、Claude Desktop、Claude Code 與 Codex CLI 等能載入技能的環境。
 
-他只拿掉明顯的 AI 習慣，不補原文沒寫的內容。適用於能載入 skill 的環境，例如 Claude Code、Codex CLI、Claude.ai 與 Claude Desktop。其他聊天介面可以把 `SKILL.md` 整份貼進對話當提示詞，但檔案模式不會運作。
+![改寫前後對照。第一組把「軟件、服務器、視頻、用戶」改成「軟體、伺服器、影片、使用者」。第二組把「或許在某種程度上可以認為，該政策可能會對結果產生某些影響」縮成「該政策可能影響結果」。](docs/images/before-after.svg)
+
+**可以放心試用。** 技能是 Markdown 指令，沒有 hook 與 MCP server，也不要求 agent 執行程式。他只改寫交給他的文字，不補原文沒有的事實。文字由你使用的 AI 服務處理，不會傳給本專案。[移除方式](#更新與移除)也寫在本頁。
+
+[安裝](#安裝) · [使用](#使用) · [49 種模式](#49-種模式總覽) · [限制](#這個工具不做什麼) · [更新與移除](#更新與移除)
 
 ## 改寫範例
 
@@ -21,44 +26,95 @@
 
 一篇完整文章的改寫見 [docs/example.md](docs/example.md)，每種模式的前後對照見 [PATTERNS.md](PATTERNS.md)。
 
+## 選擇理由
+
+- **差異**：英文原版有一條規則，要把彎引號改成直引號。照翻成中文，「」會變成英文引號。本版保護中文標點，並改用中文 AI 文字常見的詞彙。其他差異見 [docs/design.md](docs/design.md)。
+- **適合改用其他工具的情況**：英文稿用 [blader/humanizer](https://github.com/blader/humanizer)，簡體中文稿用 [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)。
+
 ## 安裝
 
-### Claude Code 外掛
-
-```
-/plugin marketplace add nagameTW/formosa-humanizer
-/plugin install humanizer-zh-tw@humanizer-zh-tw
-```
-
-安裝後以 `/humanizer-zh-tw:humanizer-zh-tw` 呼叫。
+依使用的軟體選一種。不想用終端機時，選第一種。
 
 ### Claude.ai 或 Claude Desktop
 
-不需要終端機，網頁版與桌面版都能安裝。需要付費方案（Pro、Max、Team 或 Enterprise），並開啟程式碼執行功能。
+免費與付費方案都能使用。先到 Settings > Capabilities，開啟「Code execution and file creation」。Team 與 Enterprise 方案由管理員設定。
 
 1. 下載 [humanizer-zh-tw.zip](https://github.com/nagameTW/formosa-humanizer/releases/latest/download/humanizer-zh-tw.zip)，不用解壓縮。
-2. 到 [Customize > Skills](https://claude.ai/customize/skills) 上傳這個 ZIP，並打開。
-3. 開新對話，說「幫我把這段文字去掉 AI 味」再貼上文字。
+2. 在側邊欄開啟 [Plugins](https://claude.ai/plugins)，選 Add > Upload plugin，上傳這個 ZIP。側邊欄仍顯示 Customize 時，改到 Customize > Skills，選「+」> Create skill > Upload a skill。
+3. 確認清單中有 `humanizer-zh-tw`，並已開啟。
+4. 開新對話，說「幫我把這段文字去掉 AI 味」再貼上文字。
 
-請使用上方連結，不要用 GitHub 的「Download ZIP」。後者解開的資料夾叫 `formosa-humanizer-main`，Claude 要求資料夾名稱與技能名稱相同。
+請用上方連結下載，不要用 GitHub 的「Download ZIP」。後者解開的資料夾名稱與技能名稱不同，Claude 不接受。畫面有變動時，以[官方說明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)為準。
+
+### Claude Code 外掛
+
+需要 Claude Code 與 Git。在終端機執行：
+
+```bash
+claude plugin marketplace add nagameTW/formosa-humanizer
+claude plugin install humanizer-zh-tw@humanizer-zh-tw
+```
+
+確認安裝成功：
+
+```bash
+claude plugin list
+```
+
+輸出應包含下列內容，版本可能較新：
+
+```text
+  ❯ humanizer-zh-tw@humanizer-zh-tw
+    Version: 1.7.0
+    Scope: user
+    Status: ✔ enabled
+```
+
+重新啟動 Claude Code 後即可使用。
 
 ### Skills CLI
+
+適合 Codex CLI、GitHub Copilot 等其他 agent，需要 Git 與 Node.js 22.20 以上。
 
 ```bash
 npx skills add nagameTW/formosa-humanizer --global
 ```
 
-一次裝進本機偵測到的各個 agent，例如 Claude Code 與 GitHub Copilot。更新與手動安裝見 [docs/install.md](docs/install.md)。
+安裝時會詢問要裝到哪些 agent，並顯示第三方的安全掃描結果，讀過再決定是否繼續。安裝後用下列指令確認，清單中應有 `humanizer-zh-tw`：
+
+```bash
+npx skills list --global
+```
+
+手動安裝見 [docs/install.md](docs/install.md)。要請 AI agent 代為安裝時，把 [docs/agent-install.md](docs/agent-install.md) 交給他。終端機的安裝步驟在 Linux 執行過，macOS 與 Windows 尚未測試。
+
+### 三個名稱
+
+| 名稱 | 用在哪裡 |
+|---|---|
+| Formosa Humanizer | 專案的顯示名稱 |
+| `formosa-humanizer` | GitHub repo 的名稱，安裝時用來指定來源 |
+| `humanizer-zh-tw` | 外掛與技能的名稱，安裝後用來呼叫、更新與移除 |
+
+GitHub 上有其他專案也叫 humanizer-zh-tw，安裝時請確認來源是 `nagameTW/formosa-humanizer`。
 
 ## 使用
 
-```
-/humanizer-zh-tw
+每個環境都可以用自然語言，例如「幫我把這段文字去掉 AI 味：［文字］」。
 
-［貼上要處理的文字］
+在 Claude Code 外掛中，也可以輸入呼叫指令，後面接要處理的文字：
+
+```text
+/humanizer-zh-tw:humanizer-zh-tw 該軟件通過雲端服務器處理視頻數據，用戶反饋質量顯著提升。
 ```
 
-也可以用自然語言，例如「幫我把這段文字去掉 AI 味：［文字］」。指向檔案時，他改寫該檔案本身，只動散文，程式碼區塊和 frontmatter 不碰。例如「幫我把 docs/announcement.md 去 AI 味」。
+結果會接近[改寫範例](#改寫範例)的第一列，用字每次可能略有不同。
+
+以 Skills CLI 或手動安裝到 Claude Code 時，呼叫指令是 `/humanizer-zh-tw`。
+
+在 Claude Code 這類能修改檔案的環境，指向檔案時，他會直接修改該檔案，只動散文，程式碼區塊和 frontmatter 不碰。例如「幫我把 docs/announcement.md 去 AI 味」。修改前請先備份或 commit。
+
+其他聊天介面不能載入技能時，可以把 [SKILL.md](SKILL.md) 整份貼進對話當提示詞，但無法直接修改檔案。
 
 若要貼近自己的文風，先提供寫作範本，見 [docs/usage.md](docs/usage.md)。
 
@@ -78,7 +134,7 @@ npx skills add nagameTW/formosa-humanizer --global
 | 防禦與含糊（47 到 48） | 跟不存在的人爭論、模糊關聯 |
 | 寫給錯的讀者（49） | 回覆時重講對方已知的事 |
 
-偵測要點在 `SKILL.md`，前後範例在 `PATTERNS.md`，中國用語對照表在 `references/zh-cn-glossary.md`。
+偵測要點在 [SKILL.md](SKILL.md)，中國用語對照表在 [references/zh-cn-glossary.md](references/zh-cn-glossary.md)。
 
 ## 這個工具不做什麼
 
@@ -87,49 +143,46 @@ npx skills add nagameTW/formosa-humanizer --global
 - 不改變聊天助理的口氣。他只處理交給他的文字，安裝後 AI 的聊天語氣不變。
 - 不捏造內容。原文沒有的事實不會加入。若句子需要具體細節，他會詢問，或寫成不含細節的平實版本。
 
+這些規則由 AI 模型執行，結果仍可能出錯。對外使用前，請核對事實與數字。
+
+## 更新與移除
+
+**Claude.ai 或 Claude Desktop。** 更新時重新下載 ZIP 並上傳。移除時在同一份清單刪除 `humanizer-zh-tw`。
+
+**Claude Code 外掛。** 更新後重新啟動 Claude Code：
+
+```bash
+claude plugin marketplace update humanizer-zh-tw
+claude plugin update humanizer-zh-tw@humanizer-zh-tw
+```
+
+移除：
+
+```bash
+claude plugin uninstall humanizer-zh-tw@humanizer-zh-tw
+claude plugin marketplace remove humanizer-zh-tw
+```
+
+**Skills CLI。** 第一行更新，第二行移除：
+
+```bash
+npx skills update humanizer-zh-tw --global
+npx skills remove humanizer-zh-tw --global
+```
+
 ## 版本歷史
 
 - **1.7.0**（2026-10-02）：目前版本。各版的變更見 [CHANGELOG.md](CHANGELOG.md)。
 
-## 開發
+## 參與貢獻
 
-```bash
-python3 scripts/validate-package.py
-```
+遇到沒抓到的 AI 痕跡、改壞的句子或安裝問題，請[開 issue](https://github.com/nagameTW/formosa-humanizer/issues/new/choose)。要修改內容時，先讀 [CONTRIBUTING.md](CONTRIBUTING.md)。漏洞請照 [SECURITY.md](SECURITY.md) 私下回報。
 
-此指令檢查版本、模式編號與 README 的數字是否一致。發布前的其他檢查與文件同步規則見 [AGENTS.md](AGENTS.md)。
-
-## 專案結構
-
-```
-├── SKILL.md                  # 技能本體，agent 讀取的指令
-├── PATTERNS.md               # 每種模式的改寫前後範例
-├── references/
-│   └── zh-cn-glossary.md     # 中國用語對照表
-├── docs/
-│   ├── install.md            #   Skills CLI 與手動安裝
-│   ├── usage.md              #   照自己的文風改
-│   ├── example.md            #   完整改寫範例
-│   └── design.md             #   與英文原版的差異
-├── scripts/
-│   └── validate-package.py   # 版本、模式編號與 README 數字檢查
-├── agents/openai.yaml        # Codex 介面說明
-├── .claude-plugin/           # Claude Code 外掛與 marketplace 設定
-├── .cursor-plugin/           # Cursor 外掛設定
-├── .github/                  # CI、release ZIP 打包、issue 範本
-├── AGENTS.md                 # 給 AI 編碼代理的指引
-├── CHANGELOG.md              # 各版本的變更
-├── LICENSE
-└── NOTICE
-```
-
-## 回饋
-
-覺得有用的話，給個星星能讓更多人找到這個專案。遇到沒抓到的 AI 痕跡，或改壞的句子，請[開 issue](https://github.com/nagameTW/formosa-humanizer/issues/new/choose)。
+覺得有用的話，給個星星能讓更多人找到這個專案。
 
 ## 授權與致謝
 
-MIT 授權。
+[MIT 授權](LICENSE)。
 
 - 模式目錄與方法論來自 [blader/humanizer](https://github.com/blader/humanizer)（MIT）。
 - 簡體中文移植的先行者 [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)。該專案 issue 區的社群回報，是本版許多在地化修正的依據。
