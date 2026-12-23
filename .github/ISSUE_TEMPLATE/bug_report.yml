@@ -35,6 +35,6 @@ body:
     id: environment
     attributes:
       label: 版本與系統
-      placeholder: 技能 1.7.0、Claude Code 2.1.354、Ubuntu 24.04
+      placeholder: 技能 1.7.1、Claude Code 2.1.354、Ubuntu 24.04
     validations:
       required: true

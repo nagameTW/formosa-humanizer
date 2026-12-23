@@ -65,7 +65,7 @@ The output includes these lines. Your version can be newer:
 
 ```text
   ❯ humanizer-zh-tw@humanizer-zh-tw
-    Version: 1.7.0
+    Version: 1.7.1
     Scope: user
     Status: ✔ enabled
 ```
