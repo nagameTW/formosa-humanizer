@@ -100,7 +100,9 @@ GitHub 上有其他專案也叫 humanizer-zh-tw，安裝時請確認來源是 `n
 
 ## 使用
 
-在 Claude Code 外掛中，輸入呼叫指令，後面接要處理的文字：
+每個環境都可以用自然語言，例如「幫我把這段文字去掉 AI 味：［文字］」。
+
+在 Claude Code 外掛中，也可以輸入呼叫指令，後面接要處理的文字：
 
 ```text
 /humanizer-zh-tw:humanizer-zh-tw 該軟件通過雲端服務器處理視頻數據，用戶反饋質量顯著提升。
@@ -110,7 +112,9 @@ GitHub 上有其他專案也叫 humanizer-zh-tw，安裝時請確認來源是 `n
 
 以 Skills CLI 或手動安裝到 Claude Code 時，呼叫指令是 `/humanizer-zh-tw`。
 
-每個環境都可以用自然語言，例如「幫我把這段文字去掉 AI 味：［文字］」。指向檔案時，他會直接修改該檔案，只動散文，程式碼區塊和 frontmatter 不碰。例如「幫我把 docs/announcement.md 去 AI 味」。修改前請先備份或 commit。
+在 Claude Code 這類能修改檔案的環境，指向檔案時，他會直接修改該檔案，只動散文，程式碼區塊和 frontmatter 不碰。例如「幫我把 docs/announcement.md 去 AI 味」。修改前請先備份或 commit。
+
+其他聊天介面不能載入技能時，可以把 [SKILL.md](SKILL.md) 整份貼進對話當提示詞，但無法直接修改檔案。
 
 若要貼近自己的文風，先提供寫作範本，見 [docs/usage.md](docs/usage.md)。
 

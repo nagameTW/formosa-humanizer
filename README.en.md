@@ -100,7 +100,9 @@ Other projects on GitHub are also called humanizer-zh-tw. Check that the source 
 
 ## Usage
 
-With the Claude Code plugin, type the command and then your text:
+Plain requests work in every tool, for example 「幫我把這段文字去掉 AI 味：［文字］」 (remove the AI tone from this text).
+
+With the Claude Code plugin, you can also type the command and then your text:
 
 ```text
 /humanizer-zh-tw:humanizer-zh-tw 該軟件通過雲端服務器處理視頻數據，用戶反饋質量顯著提升。
@@ -110,7 +112,9 @@ The result is close to the first row of the [examples](#examples). The wording c
 
 If you installed the skill in Claude Code with the Skills CLI or by hand, the command is `/humanizer-zh-tw`.
 
-Plain requests work in every tool, for example 「幫我把這段文字去掉 AI 味：［文字］」. If you name a file, the skill edits that file. It changes only the prose and leaves code blocks and front matter alone. Back up or commit the file first.
+In tools that can edit files, such as Claude Code, you can name a file and the skill edits it. It changes only the prose and leaves code blocks and front matter alone. Back up or commit the file first.
+
+If your chat tool cannot load skills, paste all of [SKILL.md](SKILL.md) into the chat as a prompt. It cannot edit files that way.
 
 To match your own writing style, give it a sample first. See [docs/usage.md](docs/usage.md) (in Chinese).
 

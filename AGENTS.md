@@ -23,7 +23,7 @@
   與職場、自媒體與網路用語、動詞慣用法、商業黑話、語感層）。SKILL.md 模式 34 只
   留問題描述與一行指標，實際詞表在此。改動兩岸對照詞時只動這裡，SKILL.md 不重複。
 - `README.md` — 給人看：安裝、使用、模式總覽表、版本歷史。`README.en.md` 是英文版，
-  標題層級與程式碼區塊必須與主檔相同，validate 會擋。
+  標題層級與程式碼區塊必須與主檔相同，check_docs.py 會擋。
 - `docs/agent-install.md` — 給 agent 照著執行的安裝文件，固定在最新的 release tag。
 - `CHANGELOG.md` — 依 Keep a Changelog，每次改行為都要記。
 - `.claude-plugin/plugin.json` — Claude Code 外掛 manifest，含 `version`。
@@ -68,7 +68,7 @@
 ## 發版
 
 1. 在 PR 更新版本與 CHANGELOG，合併到 `main`。
-2. 在合併後的 `main` 建立 annotated tag `vX.Y.Z` 並推送。
+2. 在合併後的 `main` 建立 annotated tag `vX.Y.Z` 並推送。不要自行建立 release，否則 workflow 無法附上 ZIP。
 3. workflow 建立草稿 release 並附上 ZIP。維護者確認附檔、改寫說明，再發佈。
 4. workflow 在建立草稿後失敗時，先刪除該草稿再重新執行。發佈後不更換附檔，有問題就發下一版。
 
