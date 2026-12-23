@@ -110,8 +110,7 @@ python3 scripts/validate-package.py
 │   ├── install.md            #   Skills CLI 與手動安裝
 │   ├── usage.md              #   照自己的文風改
 │   ├── example.md            #   完整改寫範例
-│   ├── design.md             #   與英文原版的差異
-│   └── PROMOTION.md          #   推廣與搜尋發現性筆記
+│   └── design.md             #   與英文原版的差異
 ├── scripts/
 │   └── validate-package.py   # 版本、模式編號與 README 數字檢查
 ├── agents/openai.yaml        # Codex 介面說明
