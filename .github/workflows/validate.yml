@@ -8,22 +8,28 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  check:
+  # 必要檢查使用這個名稱。
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Check package files
-        run: python3 scripts/validate-package.py
-      - name: Check skill discovery
-        run: npx --yes skills@1.5.20 add . --list
-      - name: Check Claude marketplace
-        run: |
-          npm install --global @anthropic-ai/claude-code@2.1.237
-          claude plugin validate .
+      # 版本已固定。這個工具只用來檢查，不隨技能發佈。
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.237 # zizmor: ignore[adhoc-packages]
+      - name: Run all checks
+        run: ./scripts/check.sh
